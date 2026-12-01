@@ -1,6 +1,30 @@
 import random
 from pathlib import Path
 
+
+def render_hangman(misses):
+	faces = ("   ", ":)", ":|", ":/", ":(", ":'(", "x_x")
+	graphic = [
+		"  +---+",
+		"  |   |",
+		f"  {faces[misses]}  |" if misses else "      |",
+		"      |",
+		"      |",
+		"=========",
+	]
+	if misses >= 2:
+		graphic[3] = "  |   |"
+	if misses >= 3:
+		graphic[3] = " /|   |"
+	if misses >= 4:
+		graphic[3] = " /|\\  |"
+	if misses >= 5:
+		graphic[4] = " /    |"
+	if misses >= 6:
+		graphic[4] = " / \\  |"
+	return "\n".join(graphic)
+
+
 def load_word():
 	words_path = Path(__file__).with_name("words.txt")
 	try:
@@ -26,6 +50,7 @@ def play():
 			for character in word
 		)
 		print(f"\n{display}")
+		print(render_hangman(len(incorrect_guesses)))
 		if incorrect_guesses:
 			print("Incorrect guesses:", " ".join(sorted(incorrect_guesses)))
 		print(f"Misses remaining: {allowed_misses - len(incorrect_guesses)}")
