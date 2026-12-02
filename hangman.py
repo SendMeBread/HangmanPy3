@@ -3,11 +3,11 @@ from pathlib import Path
 
 
 def render_hangman(misses):
-	faces = ("   ", ":)", ":|", ":/", ":(", ":'(", "x_x")
+	faces = ("   ", ":) ", ":| ", ":/ ", ":( ", ":'(", "x_x")
 	graphic = [
 		"  +---+",
 		"  |   |",
-		f"  {faces[misses]}  |" if misses else "      |",
+		f"  {faces[misses]} |" if misses else "      |",
 		"      |",
 		"      |",
 		"=========",
